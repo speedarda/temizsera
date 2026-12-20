@@ -6,7 +6,7 @@ import useAsync from '../useAsync';
 import { C, F, T } from '../theme';
 import { CROPS, cropLabel, cropAreas, fmtNum, initials } from '../format';
 import {
-  Screen, Header, Card, Pill, PillRow, StatCard, SearchBox, Txt, Empty, Loading, ErrorBox, Avatar, Badge,
+  Screen, Header, AssistantButton, Card, Pill, PillRow, StatCard, SearchBox, Txt, Empty, Loading, ErrorBox, Avatar, Badge,
 } from '../components/ui';
 
 const AVATAR_COLORS = [C.sage, C.sand, C.clay, C.olive];
@@ -43,7 +43,7 @@ export default function FarmersScreen({ nav }) {
 
   return (
     <Screen>
-      <Header title="Çiftçiler" subtitle="Sera ilaç kontrolü" />
+      <Header title="Çiftçiler" subtitle="TemizSera" right={<AssistantButton onPress={() => nav.push('assistant', { context: { screen: 'Çiftçiler' } })} />} />
 
       <View style={st.stats}>
         <StatCard value={all.data ? stats.farmers : '–'} label="Çiftçi" color={C.sage} />

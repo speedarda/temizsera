@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { katalogKur } from '../katalog_kur.mjs';
 import { hazirla, kararVer, pestisitListesi, uyumPuani, uyulduMu, norm, bulunma, SONUC } from './karar_motoru.mjs';
 
 const kok = path.dirname(fileURLToPath(import.meta.url));
@@ -136,6 +137,21 @@ if (tablo.urunler && tablo.urunler.domates) {
   esit('T22 formetanate domates 5 gün → BEKLE, metin "domateste"', [kf.sonuc, kf.gerekce.includes('domateste')], ['BEKLE', true]);
 } else {
   console.log('ATLANDI T22: tabloda domates yok (scripts/bku/fetch_tavsiye.mjs çalıştırılmamış)');
+}
+
+// 30. Katalog: alternatif öneri ve ad çözme (yapay zekâ sunucusu da bunları kullanır)
+{
+  const K = katalogKur(tablo);
+  const a = K.alternatifler('formetanate', 'biber', { pest: 'trips', harvestDays: 5 });
+  const adlar = a.adaylar.map((x) => x.active_substance.toLowerCase());
+  esit('T30 formetanate biber trips 5 gün → spinosad ve spinetoram önerilir, formetanate önerilmez',
+    [adlar.includes('spinosad'), adlar.includes('spinetoram'), adlar.includes('formetanate')], [true, true, false]);
+  esit('T30 5 güne yetişmeyen aday yok', a.adaylar.every((x) => x.phi_days !== null && x.phi_days <= 5), true);
+  const b = K.alternatifler('formetanate', 'biber', {});
+  esit('T30 zararlı verilmezse maddenin kayıtlarından bulunur (Trips)', b.zararlilar, ['Trips']);
+  esit('T30 cozAd SPINTOR 240 SC → spinosad', K.cozAd('SPINTOR 240 SC'), ['spinosad']);
+  const kk = K.ilacKontrol('abamectin', 'biber', { harvestDays: 12 });
+  esit('T30 ilacKontrol abamectin biber 12 gün → BEKLE, 16 gün eksik', [kk.sonuc, kk.eksik_gun], ['BEKLE', 16]);
 }
 
 console.log(`\n${gecen} geçti, ${kalan} kaldı`);

@@ -1,5 +1,5 @@
 // Karar motoru. Sonucu bu dosya verir; yapay zekâ vermez.
-// Girdi: src/mock/veri/tablo.json (Bakanlık BKÜ Veri Tabanı + RASFF parti sayıları).
+// Girdi: src/mock/veri/tablo.json (Bakanlık BKÜ Veri Tabanı + RASFF sevkiyat sayıları).
 // Dosya okumaz, ağ çağrısı yapmaz. Tarayıcıda da Node'da da çalışır.
 // Önceki sürüm yalnızca biber içindi; şimdi ürün parametreli: hazirla(tablo, 'domates').
 // Bu dosya mock backend'in parçasıdır; gerçek backend aynı kuralları sunucuda uygular.
@@ -78,8 +78,8 @@ export function bulunma(kelime) {
 }
 
 // Çok ürünlü tablodan (tablo.urunler) tek ürünün eski biçimdeki tablosunu üretir.
-// sinirdaCikanMaddeler sınırdan dönen BİBER partilerinden gelir: "izinsiz" durumu biber içindir.
-// Başka ürün için yalnızca yasak bilgisi ve parti sayısı korunur; ruhsat o ürünün kendi kaydından okunur.
+// sinirdaCikanMaddeler sınırdan dönen BİBER sevkiyatlarından gelir: "izinsiz" durumu biber içindir.
+// Başka ürün için yalnızca yasak bilgisi ve sevkiyat sayısı korunur; ruhsat o ürünün kendi kaydından okunur.
 export function urunTablosu(tablo, urun = 'biber') {
   if (!tablo.urunler) return tablo; // eski tek ürünlü biçim
   const u = tablo.urunler[urun];

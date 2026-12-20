@@ -5,7 +5,7 @@ import * as api from '../api';
 import useAsync from '../useAsync';
 import { C, F, T, R } from '../theme';
 import { cropLabel, cropAreas, fmtNum, initials, totalArea } from '../format';
-import { Screen, Header, Card, Txt, Button, SectionTitle, Loading, ErrorBox, Avatar, Empty } from '../components/ui';
+import { Screen, Header, AssistantButton, Card, Txt, Button, SectionTitle, Loading, ErrorBox, Avatar, Empty } from '../components/ui';
 import TestRow from '../components/TestRow';
 
 export default function FarmerDetailScreen({ nav, params }) {
@@ -36,7 +36,7 @@ export default function FarmerDetailScreen({ nav, params }) {
 
   return (
     <Screen>
-      <Header title={f.name} subtitle="Çiftçi" onBack={nav.back} />
+      <Header title={f.name} subtitle="Çiftçi" onBack={nav.back} right={<AssistantButton onPress={() => nav.push('assistant', { context: { screen: 'Çiftçi detayı', farmer: f } })} />} />
 
       <Card color={C.sage} style={{ gap: 16 }}>
         <View style={st.row}>

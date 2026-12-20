@@ -21,6 +21,7 @@ import PesticidesScreen from './src/screens/PesticidesScreen';
 import TestsScreen from './src/screens/TestsScreen';
 import TestDetailScreen from './src/screens/TestDetailScreen';
 import ReportsScreen from './src/screens/ReportsScreen';
+import AssistantScreen from './src/screens/AssistantScreen';
 
 const TAB_ROOTS = {
   farmers: FarmersScreen,
@@ -29,7 +30,7 @@ const TAB_ROOTS = {
   tests: TestsScreen,
   reports: ReportsScreen,
 };
-const ROUTES = { farmer: FarmerDetailScreen, test: TestDetailScreen };
+const ROUTES = { farmer: FarmerDetailScreen, test: TestDetailScreen, assistant: AssistantScreen };
 
 function Shell() {
   const insets = useSafeAreaInsets();

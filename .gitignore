@@ -48,3 +48,7 @@ yarn-error.*
 
 # önceki planın ham klasörü (veriler data/kaynak altına taşındı)
 onceki/
+
+# yapay zekâ sunucusu
+server/.env
+server/node_modules/

@@ -8,7 +8,7 @@ import * as api from '../api';
 import useAsync from '../useAsync';
 import { C, F, T, R } from '../theme';
 import { fmtDate, fmtDateTime } from '../format';
-import { Screen, Header, Card, Pill, Txt, Button, SectionTitle, Loading, ErrorBox, StatCard } from '../components/ui';
+import { Screen, Header, AssistantButton, Card, Pill, Txt, Button, SectionTitle, Loading, ErrorBox, StatCard } from '../components/ui';
 import { DECISION } from '../components/TestRow';
 
 const PERIODS = [
@@ -65,7 +65,7 @@ export default function ReportsScreen({ nav }) {
 
   return (
     <Screen>
-      <Header title="Raporlar" subtitle="Kalite özeti" />
+      <Header title="Raporlar" subtitle="Kalite özeti" right={<AssistantButton onPress={() => nav.push('assistant', { context: { screen: 'Raporlar' } })} />} />
 
       <View style={st.seg}>
         {PERIODS.map(([k, l]) => (
@@ -206,7 +206,7 @@ function BorderCard({ b }) {
   const slot = 100 / n;
   return (
     <>
-      <SectionTitle>Sınırdan dönen biber partileri</SectionTitle>
+      <SectionTitle>Sınırdan dönen biber sevkiyatları</SectionTitle>
       <Card style={{ gap: 14 }}>
         <View>
           <Txt style={[T.big, { fontSize: 40 }]}>
@@ -214,7 +214,7 @@ function BorderCard({ b }) {
             <Txt style={{ fontFamily: F.bold, fontSize: 18, color: C.muted }}> / {b.latest.total}</Txt>
           </Txt>
           <Txt style={[T.label, { color: C.muted }]}>
-            {b.latest.year} yılında AB sınırından dönen {b.latest.total} biber partisinin {b.latest.wrong} tanesinde biberde izinsiz ya
+            {b.latest.year} yılında AB sınırından dönen {b.latest.total} biber sevkiyatının {b.latest.wrong} tanesinde biberde izinsiz ya
             da yasaklı madde var ({b.latest.banned} yasaklı, {b.latest.unregistered} izinsiz).
           </Txt>
         </View>
@@ -261,7 +261,7 @@ function BorderCard({ b }) {
           ))}
         </View>
         <Txt style={[T.small, { color: C.muted, lineHeight: 17 }]}>
-          {b.period} · {b.total} parti. Kaynak: RASFF (fruit-risk.com, CC-BY-4.0) ve BKÜ. Eşleştirme bizim hesabımızdır; eski yıllar alt sınırdır.
+          {b.period} · {b.total} sevkiyat. Kaynak: RASFF (fruit-risk.com, CC-BY-4.0) ve BKÜ. Eşleştirme bizim hesabımızdır; eski yıllar alt sınırdır.
         </Txt>
       </Card>
     </>
@@ -277,7 +277,7 @@ function reportHtml(r, b) {
   const rows = r.top_warned
     .map((w, i) => `<tr><td>${i + 1}</td><td>${esc(w.substance)}</td><td class="n">${w.count}</td></tr>`)
     .join('');
-  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Sera İlaç Kontrol Raporu</title>
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>TemizSera Raporu</title>
 <style>
 body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1A1C19;padding:32px;}
 h1{font-size:24px;margin:0 0 4px} .m{color:#666;font-size:13px;margin-bottom:24px}
@@ -286,7 +286,7 @@ h1{font-size:24px;margin:0 0 4px} .m{color:#666;font-size:13px;margin-bottom:24p
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}.n{text-align:right}
 h2{font-size:16px;margin:24px 0 8px}.f{margin-top:32px;font-size:11px;color:#888}
 </style></head><body>
-<h1>Sera İlaç Kontrol Raporu</h1>
+<h1>TemizSera Raporu</h1>
 <div class="m">Dönem: ${esc(PERIOD_LABEL[r.period] || r.period)} · Oluşturma: ${fmtDate(new Date().toISOString())}</div>
 <div class="g">
 <div class="k"><b>${r.farmers}</b><span>Kayıtlı çiftçi</span></div>
@@ -301,9 +301,9 @@ h2{font-size:16px;margin:24px 0 8px}.f{margin-top:32px;font-size:11px;color:#888
 <tr><td>Karar bekleyen</td><td class="n">${Math.max(r.tests - d.uygula - d.bekle - d.dur, 0)}</td></tr></table>
 <h2>En çok uyarı veren ilaçlar</h2>
 <table><tr><th>#</th><th>Etken madde</th><th class="n">Uyarı</th></tr>${rows || '<tr><td colspan="3">Uyarı yok</td></tr>'}</table>
-${b ? `<h2>Sınırdan dönen biber partileri (RASFF)</h2>
-<p style="font-size:13px">${b.latest.year}: ${b.latest.total} partinin ${b.latest.wrong} tanesinde biberde izinsiz ya da yasaklı madde (${b.latest.banned} yasaklı, ${b.latest.unregistered} izinsiz).</p>
-<table><tr><th>Yıl</th><th class="n">Dönen parti</th><th class="n">İzinsiz/yasaklı</th></tr>${b.years.map((y) => `<tr><td>${y.year}</td><td class="n">${y.count}</td><td class="n">${y.banned + y.unregistered}</td></tr>`).join('')}</table>
+${b ? `<h2>Sınırdan dönen biber sevkiyatları (RASFF)</h2>
+<p style="font-size:13px">${b.latest.year}: ${b.latest.total} sevkiyatın ${b.latest.wrong} tanesinde biberde izinsiz ya da yasaklı madde (${b.latest.banned} yasaklı, ${b.latest.unregistered} izinsiz).</p>
+<table><tr><th>Yıl</th><th class="n">Dönen sevkiyat</th><th class="n">İzinsiz/yasaklı</th></tr>${b.years.map((y) => `<tr><td>${y.year}</td><td class="n">${y.count}</td><td class="n">${y.banned + y.unregistered}</td></tr>`).join('')}</table>
 <div class="f">${esc(b.period)} · Kaynak: RASFF (fruit-risk.com, CC-BY-4.0) + BKÜ. Eşleştirme bizim hesabımızdır.</div>` : ''}
 <div class="f">Kararlar ziraat mühendisine aittir; sistem yalnızca veriyi gösterir. Gösterim amaçlıdır.</div>
 </body></html>`;

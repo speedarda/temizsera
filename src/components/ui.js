@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView, TextInput, ActivityIndicator, StyleSheet } from 'react-native';
-import { ChevronLeft, Search } from 'lucide-react-native';
+import { ChevronLeft, Search, MessageCircle } from 'lucide-react-native';
 import { C, F, R, T, TOUCH, TABBAR_SPACE } from '../theme';
 
 export function Txt({ style, ...p }) {
@@ -44,6 +44,21 @@ export function Header({ title, subtitle, onBack, right }) {
       </View>
       {right}
     </View>
+  );
+}
+
+/** Başlığın sağındaki Asistan düğmesi (yapay zekâ sohbeti). */
+export function AssistantButton({ onPress }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel="Asistan"
+      style={({ pressed }) => [s.assist, pressed && { opacity: 0.8 }]}
+    >
+      <MessageCircle color={C.text} size={18} />
+      <Txt style={[T.label, { color: C.text }]}>Asistan</Txt>
+    </Pressable>
   );
 }
 
@@ -241,6 +256,15 @@ export const s = StyleSheet.create({
     justifyContent: 'center',
   },
   card: { borderRadius: R.card, padding: 18 },
+  assist: {
+    minHeight: TOUCH,
+    paddingHorizontal: 14,
+    borderRadius: R.pill,
+    backgroundColor: C.card,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   pill: {
     minHeight: TOUCH,
     paddingHorizontal: 18,

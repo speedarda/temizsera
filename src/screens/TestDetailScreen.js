@@ -6,7 +6,7 @@ import * as api from '../api';
 import useAsync from '../useAsync';
 import { C, F, T, R } from '../theme';
 import { cropLabel, fmtDate, fmtDateTime, fmtMg, fmtNum, locative } from '../format';
-import { Screen, Header, Card, Txt, Button, SectionTitle, Loading, ErrorBox, Badge } from '../components/ui';
+import { Screen, Header, AssistantButton, Card, Txt, Button, SectionTitle, Loading, ErrorBox, Badge } from '../components/ui';
 import { DECISION, FINDING } from '../components/TestRow';
 
 const CHOICES = [
@@ -14,6 +14,63 @@ const CHOICES = [
   { value: 'bekle', Icon: Hourglass },
   { value: 'uygula', Icon: CircleCheck },
 ];
+
+function AiYorum({ test, onUseNote }) {
+  const [state, setState] = useState({ loading: false, data: null, error: null, used: false });
+  if (!api.AI_ENABLED) return null;
+  const run = async () => {
+    setState({ loading: true, data: null, error: null, used: false });
+    try {
+      setState({ loading: false, data: await api.aiTestYorum(test), error: null, used: false });
+    } catch (e) {
+      setState({ loading: false, data: null, error: e.message, used: false });
+    }
+  };
+  const d = state.data;
+  const rec = d && DECISION[d.oneri];
+  return (
+    <Card style={{ gap: 12 }}>
+      <View style={st.aiHead}>
+        <Txt style={[T.h2, { flex: 1 }]}>Yapay zekâ yorumu</Txt>
+        {rec ? <Badge label={`Öneri: ${rec.label}`} color={rec.color} /> : null}
+      </View>
+      {d ? (
+        <>
+          <Txt style={{ lineHeight: 22 }}>{d.ozet}</Txt>
+          {d.maddeler.map((m) => (
+            <Txt key={m.ad} style={[T.body, { color: C.muted, lineHeight: 21 }]}>
+              <Txt style={{ fontFamily: F.bold }}>{m.ad}: </Txt>
+              {m.yorum}
+            </Txt>
+          ))}
+          {d.not_taslagi ? (
+            <View style={st.aiNote}>
+              <Txt style={[T.small, { color: C.muted }]}>Not taslağı</Txt>
+              <Txt style={{ lineHeight: 21 }}>{d.not_taslagi}</Txt>
+              <Pressable
+                onPress={() => {
+                  onUseNote(d.not_taslagi);
+                  setState((s) => ({ ...s, used: true }));
+                }}
+                accessibilityRole="button"
+                style={st.aiLink}
+              >
+                <Txt style={[T.label, { color: C.accent }]}>{state.used ? 'Not alanına yazıldı' : 'Notu kullan'}</Txt>
+              </Pressable>
+            </View>
+          ) : null}
+          <Txt style={[T.small, { color: C.muted }]}>Öneridir; kararı siz verirsiniz.</Txt>
+        </>
+      ) : (
+        <Txt style={[T.body, { color: C.muted }]}>
+          Sonucu sınırlar ve ruhsat durumuyla birlikte kısaca açıklar, karar notu için taslak yazar.
+        </Txt>
+      )}
+      {state.error ? <Txt style={[T.label, { color: C.dur }]}>{state.error}</Txt> : null}
+      <Button variant="secondary" label={d ? 'Yeniden yorumla' : 'Yorum al'} onPress={run} loading={state.loading} />
+    </Card>
+  );
+}
 
 export default function TestDetailScreen({ nav, params }) {
   const data = useAsync(async () => {
@@ -78,7 +135,12 @@ export default function TestDetailScreen({ nav, params }) {
 
   return (
     <Screen scrollRef={scrollRef}>
-      <Header title={`${cropLabel(test.crop)} testi`} subtitle="Laboratuvar sonucu" onBack={nav.back} />
+      <Header
+        title={`${cropLabel(test.crop)} testi`}
+        subtitle="Laboratuvar sonucu"
+        onBack={nav.back}
+        right={<AssistantButton onPress={() => nav.push('assistant', { context: { screen: 'Test detayı', test: { ...test, farmer_name: farmer?.name } } })} />}
+      />
 
       <Card color={C.clay} style={{ gap: 14 }}>
         <View style={st.grid}>
@@ -95,6 +157,8 @@ export default function TestDetailScreen({ nav, params }) {
           <FindingRow key={f.substance} f={f} crop={test.crop} />
         ))}
       </View>
+
+      <AiYorum test={test} onUseNote={(t) => setNote(t)} />
 
       <SectionTitle>Mühendis kararı</SectionTitle>
       <Card style={{ gap: 14 }}>
@@ -236,6 +300,9 @@ function FindingRow({ f, crop }) {
 }
 
 const st = StyleSheet.create({
+  aiHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  aiNote: { backgroundColor: C.row, borderRadius: R.inner, padding: 14, gap: 6 },
+  aiLink: { minHeight: 40, justifyContent: 'center', alignSelf: 'flex-start' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 },
   cell: { width: '50%', paddingRight: 8, gap: 2 },
   fHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },

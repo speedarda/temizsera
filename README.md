@@ -1,4 +1,4 @@
-# Sera İlaç Kontrol
+# TemizSera
 
 Zincir market ve ihracatçı firmaların ziraat mühendisleri için sera sebzesi ilaç kontrol uygulaması.
 Amaç: çiftçi doğru ilacı kullansın, ürün en yüksek verimle ve **kalıntısız** alınsın.
@@ -12,9 +12,9 @@ iOS, Android ve web'de aynı koddan çalışır. Web'de geniş ekranda 390×844 
 |---|---|
 | **Çiftçiler** (açılış) | Arama, ürün/karar filtreleri, 3 sayı kartı, çiftçi kartları → detay (parseller, ilaç kontrolü, testler) |
 | **+ Yeni çiftçi** | Ad, ilçe, ÇKS (isteğe bağlı), parseller (sera/tarla, dekar, ürün). Birden çok üründe bilgi notu |
-| **İlaçlar** | Gerçek Bakanlık verisi. Seçili çiftçinin her ürünü için ayrı ruhsat rozeti, hasada kalan gün, yasaklılar, **çapraz uyarı**. Etken madde / ticari ad araması, zararlı filtresi, "Hasada kaç gün var?" kontrolü, sınırda kaç partide çıktığı |
+| **İlaçlar** | Gerçek Bakanlık verisi. Seçili çiftçinin her ürünü için ayrı ruhsat rozeti, hasada kalan gün, yasaklılar, **çapraz uyarı**. Etken madde / ticari ad araması, zararlı filtresi, "Hasada kaç gün var?" kontrolü, sınırda kaç sevkiyatta çıktığı |
 | **Testler** | Karar bekleyenler üstte. Madde bazında değer / yasal sınır çubuğu. Mühendis kararı: Dur / Bekle / Uygula + not |
-| **Raporlar** | Bu hafta / Bu ay / Sezon. Karar dağılımı, çiftçi, test, uyarı sayıları, en çok uyarı veren ilaçlar, sınırdan dönen biber partileri (RASFF 2020–2026), PDF, yöneticiye gönder |
+| **Raporlar** | Bu hafta / Bu ay / Sezon. Karar dağılımı, çiftçi, test, uyarı sayıları, en çok uyarı veren ilaçlar, sınırdan dönen biber sevkiyatları (RASFF 2020–2026), PDF, yöneticiye gönder |
 
 Karar her zaman mühendisindir; sistem yalnızca veriyi gösterir.
 
@@ -30,7 +30,7 @@ npm test           # karar motoru testleri (gerçek tabloyla)
 ## Veri
 
 Ruhsat ve kalıntı verisi **T.C. Tarım ve Orman Bakanlığı BKÜ Veri Tabanı**'ndan (bku.tarimorman.gov.tr) alınmıştır.
-Sınırdan dönen parti sayıları **RASFF** biber kayıtlarıdır (rasff.fruit-risk.com, CC-BY-4.0). Ayrıntı: [data/kaynak/README.md](data/kaynak/README.md).
+Sınırdan dönen sevkiyat sayıları **RASFF** biber kayıtlarıdır (rasff.fruit-risk.com, CC-BY-4.0). Ayrıntı: [data/kaynak/README.md](data/kaynak/README.md).
 
 | Ürün | Kaynak |
 |---|---|
@@ -50,7 +50,55 @@ Karar kuralı `src/mock/motor/karar_motoru.mjs` içindedir: yasaklı mı → ür
 Yazım farkı, ticari ad, karışım ve ileri tarihli yasak gibi özel durumlar testlerle korunur. Bilinmeyen ad "ruhsatsız" sayılmaz, "kontrol et" der.
 
 **Gösterim amaçlıdır.** Resmî karar için Bakanlık veritabanının güncel hali geçerlidir. Kalıntı sınırları Türkiye sınırlarıdır;
-AB sınırları kontrol edilmedi. "Sınırda N partide çıktı" ve 2026'daki 31/45 eşleştirmesi bizim hesabımızdır, resmî istatistik değildir.
+AB sınırları kontrol edilmedi. "Sınırda N sevkiyatta çıktı" ve 2026'daki 31/45 eşleştirmesi bizim hesabımızdır, resmî istatistik değildir.
+
+## Yapay zekâ (Claude)
+
+Uygulamada bir asistan ve üç yapay zekâ önerisi var:
+
+| Nerede | Ne yapar |
+|---|---|
+| Her ekranın başında **Asistan** | Sohbet. O ekrandaki çiftçiyi, testi ya da ilacı bilir. Ruhsat, hasada kalan gün ve sınır bilgisini karar motorundan araçla okur. |
+| Test detayı → **Yorum al** | Sonucu kısaca açıklar, Dur/Bekle/Uygula önerir, karar notu için taslak yazar ("Notu kullan"). |
+| İlaçlar → kamera düğmesi | İlaç şişesinin etiketinden ticari adı ve etken maddeyi okur; ruhsatı tablodan kontrol eder. |
+| İlaçlar → satırı açınca **alternatif öner** | Ruhsatsız ya da hasada yetişmeyen ilaç için aynı zararlıya o üründe ruhsatlı seçenekleri listeler, her birine kısa gerekçe yazar. |
+
+**Yapay zekâ ruhsat kararı vermez.** Seçenekleri ve ruhsat durumunu karar motoru (`src/mock/katalog_kur.mjs`) belirler; Claude okur, açıklar ve yazar. Kararı mühendis verir.
+
+Claude API anahtarı uygulamaya girmez; bilgisayarda çalışan küçük bir sunucuda durur (`server/`):
+
+```bash
+npm run ai:kur                       # sunucunun bağımlılığı (@anthropic-ai/sdk)
+cp server/.env.example server/.env   # ANTHROPIC_API_KEY=... yazın  (ya da: ant auth login)
+npm run ai                           # http://0.0.0.0:8787
+```
+
+Uygulamanın kökündeki `.env` dosyasına sunucu adresini yazın, sonra Expo'yu yeniden başlatın:
+
+```bash
+EXPO_PUBLIC_AI_URL=http://<bilgisayarın ağ adresi>:8787   # telefon aynı ağda olmalı; web'de localhost da olur
+```
+
+Adres yoksa yapay zekâ özellikleri kapalı görünür, uygulamanın geri kalanı aynen çalışır.
+
+| Uç | Girdi → çıktı |
+|---|---|
+| `GET /ai/health` | → `{ ok, model, veri_tarihi }` |
+| `POST /ai/chat` | `{ messages, context }` → `{ reply, tools_used }` |
+| `POST /ai/test-yorum` | `{ test }` → `{ ozet, maddeler, oneri, not_taslagi }` |
+| `POST /ai/etiket` | `{ image_base64, media_type, crops }` → `{ okunan, eslesen, arama }` |
+| `POST /ai/alternatif` | `{ substance, crop, pest?, harvest_days? }` → `{ zararlilar, adaylar }` |
+
+Model `claude-opus-5-5` (Messages API). Sohbette karar motoru dört araçla kullanılır: `ilac_ara`, `ilac_kontrol`, `kalinti_siniri`, `alternatifler`.
+Ret durumunda sunucu tarafı yedek model (`fallbacks: "default"`) açıktır. Sistem istemi ve araçlar önbelleğe alınır.
+Sunucuda IP başına dakikada 20 istek sınırı vardır. İsteğe bağlı `AI_TOKEN` ile korunabilir; ayarlar `server/.env.example` içinde.
+
+## Tanıtım sitesi
+
+`site/` klasörü tek sayfalık, derleme gerektirmeyen statik bir tanıtım sitesidir (HTML + `img/`).
+Vercel'de yeni proje açıp **Root Directory** olarak `site` seçmek yeterlidir (Framework Preset: Other, build komutu yok).
+Ekran görüntülerini yenilemek için: `npm run web` açıkken `node site/tools/capture.mjs`
+(yapay zekâ ekranları için `--ai`; bu gerçek Claude çağrısı yapar).
 
 ## Canlıya alma (Expo / EAS)
 
@@ -98,7 +146,7 @@ GET  /farmers/:id
 GET  /pesticides?farmer_id=&pest=&search=&harvest_days=&status=all|ok|warn|banned
                                          (her ilaç + results[] + cross_warning)
 GET  /pests                              (ana zararlı grupları: [{ key, label }])
-GET  /border-stats                       (RASFF: yıllık dönen parti, en çok çıkan maddeler)
+GET  /border-stats                       (RASFF: yıllık dönen sevkiyat, en çok çıkan maddeler)
 GET  /data-info                          (veri tarihi, ürün başına kayıt sayısı)
 GET  /tests?status=pending|decided       GET  /tests/:id
 POST /tests/:id/decision   { value, note }
@@ -111,7 +159,7 @@ Mock'ta şartnameye eklenen iki küçük şey var, backend'in de sağlaması ön
 - `GET /farmers` yanıtında her çiftçide `pending_tests` (karar bekleyen test sayısı — "Karar bekliyor" noktası için)
 - `GET /tests?farmer_id=` (çiftçi detayındaki test listesi için)
 - `GET /pesticides` her ilaçta ek alanlar: `product_count` (ruhsatlı ürün sayısı), `border_rejections` (sınırda çıktığı
-  biber partisi), `mrl_mgkg` (ürün bazında Türkiye kalıntı sınırı), `ended_on` (üründe izninin bittiği tarih),
+  biber sevkiyatı), `mrl_mgkg` (ürün bazında Türkiye kalıntı sınırı), `ended_on` (üründe izninin bittiği tarih),
   `other_crops_note`. `results[]` öğesinde `phi_fits` ve `missing_days` (hasada gün verildiyse).
 - `LabTest.findings[]` öğesinde `mrl_default: true` → o madde için tabloda sınır yok, 0,01 varsayıldı.
 
@@ -136,6 +184,8 @@ src/mock/               sahte backend: server.js (uçlar), katalog.js (ilaç lis
 src/mock/motor/         karar motoru + testleri
 src/mock/veri/          gerçek tablolar (BKÜ, RASFF) — scripts/bku ile üretilir
 scripts/bku/            BKÜ'den veri çekme ve tablo kurma betikleri
+server/                 yapay zekâ sunucusu (Claude API anahtarı burada)
+site/                   tanıtım sitesi (Vercel)
 data/                   ham kaynak dosyalar
 src/theme.js            sabit tasarım dili (renk, yazı, köşe)
 src/components/         ortak UI, yüzen sekme çubuğu, test satırı

@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Sera İlaç Kontrol",
-    "slug": "sera-ilac-kontrol",
-    "scheme": "serailac",
+    "name": "TemizSera",
+    "slug": "temizsera",
+    "scheme": "temizsera",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,10 +10,10 @@
     "backgroundColor": "#0E0F0D",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.seraIlacKontrol.app"
+      "bundleIdentifier": "com.temizsera.app"
     },
     "android": {
-      "package": "com.seraIlacKontrol.app",
+      "package": "com.temizsera.app",
       "adaptiveIcon": {
         "backgroundColor": "#0E0F0D",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -25,8 +25,8 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro",
       "output": "single",
-      "name": "Sera İlaç Kontrol",
-      "shortName": "İlaç Kontrol",
+      "name": "TemizSera",
+      "shortName": "TemizSera",
       "lang": "tr",
       "themeColor": "#0E0F0D",
       "backgroundColor": "#0E0F0D"
@@ -41,6 +41,14 @@
           "imageWidth": 160,
           "resizeMode": "contain",
           "backgroundColor": "#0E0F0D"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "İlaç etiketinin fotoğrafını seçmek için galerinize erişilir.",
+          "cameraPermission": "İlaç etiketini okumak için kamera kullanılır.",
+          "microphonePermission": false
         }
       ]
     ]

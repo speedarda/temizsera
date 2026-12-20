@@ -1,0 +1,12 @@
+{
+  "name": "temizsera-ai",
+  "private": true,
+  "type": "module",
+  "description": "TemizSera yapay zekâ sunucusu: Claude API anahtarı burada durur, uygulamaya girmez.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  }
+}

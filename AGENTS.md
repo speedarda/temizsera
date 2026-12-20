@@ -28,6 +28,7 @@ Run lint and typecheck before declaring any task done.
 - This app does NOT use Expo Router. Navigation is a small state machine in `App.js` (tab + stack) with a custom floating tab bar (`src/components/TabBar.js`).
 - Screens live in `src/screens/`, shared UI in `src/components/`, design tokens in `src/theme.js` (fixed design language — do not change colors/fonts).
 - ALL data calls go through `src/api.js`. With no `EXPO_PUBLIC_API_URL`, requests go to the in-memory mock in `src/mock/server.js`. Screens must never import from `src/mock/` directly.
+- AI calls (`aiChat`, `aiTestYorum`, `aiEtiket`, `aiAlternatif`) also live in `src/api.js` and go to the local AI server in `server/` (`EXPO_PUBLIC_AI_URL`). The Claude API key lives only in `server/.env`; never put it in the app or in any `EXPO_PUBLIC_*` variable. Registration, PHI and MRL facts come from the decision engine (`src/mock/katalog_kur.mjs`, `src/mock/motor/`); Claude only reads, explains and drafts.
 - Cross-crop warnings are computed by the backend (`cross_warning`); the frontend only displays it.
 
 ## Building with EAS

@@ -130,7 +130,7 @@ export async function mockRequest(method, path, query = {}, body) {
   // /pests → ana zararlı grupları (filtre hapları)
   if (seg[0] === 'pests' && method === 'GET') return PESTS.map(({ key, label }) => ({ key, label }));
 
-  // /border-stats → RASFF sınırdan dönen biber partileri
+  // /border-stats → RASFF sınırdan dönen biber sevkiyatları
   if (seg[0] === 'border-stats' && method === 'GET') return clone(SINIR);
 
   // /data-info → veri tarihi ve kayıt sayıları

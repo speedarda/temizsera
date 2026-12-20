@@ -114,7 +114,7 @@ export const tests = [
   {
     id: 't6', farmer_id: 'f6', parcel_id: 'p9', crop: 'hıyar', sampled_at: daysAgo(9),
     findings: [F('methomyl', 0.04)],
-    decision: D('t6', 'dur', 'Yasaklı madde. Parti alınmayacak, çiftçi bilgilendirildi.', 8),
+    decision: D('t6', 'dur', 'Yasaklı madde. Sevkiyat alınmayacak, çiftçi bilgilendirildi.', 8),
   },
   {
     id: 't7', farmer_id: 'f7', parcel_id: 'p10', crop: 'patlıcan', sampled_at: daysAgo(12),

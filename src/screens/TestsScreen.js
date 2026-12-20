@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import * as api from '../api';
 import useAsync from '../useAsync';
 import { C, T } from '../theme';
-import { Screen, Header, Txt, Loading, ErrorBox, Empty, Card, SectionTitle } from '../components/ui';
+import { Screen, Header, AssistantButton, Txt, Loading, ErrorBox, Empty, Card, SectionTitle } from '../components/ui';
 import TestRow from '../components/TestRow';
 
 export default function TestsScreen({ nav }) {
@@ -23,7 +23,7 @@ export default function TestsScreen({ nav }) {
 
   return (
     <Screen>
-      <Header title="Testler" subtitle="Kalıntı analizi ve karar" />
+      <Header title="Testler" subtitle="Kalıntı analizi ve karar" right={<AssistantButton onPress={() => nav.push('assistant', { context: { screen: 'Testler' } })} />} />
 
       {tests.error ? (
         <ErrorBox error={tests.error} onRetry={tests.reload} />

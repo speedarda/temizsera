@@ -73,7 +73,7 @@ export const getPesticides = ({ farmer_id, pest, search, harvest_days, status } 
 /** GET /pests → [{ key, label }] ana zararlı grupları */
 export const getPests = () => request('GET', '/pests');
 
-/** GET /border-stats → RASFF sınırdan dönen biber partileri (yıllık, en çok çıkan maddeler) */
+/** GET /border-stats → RASFF sınırdan dönen biber sevkiyatları (yıllık, en çok çıkan maddeler) */
 export const getBorderStats = () => request('GET', '/border-stats');
 
 /** GET /data-info → { date, crops, counts } ruhsat verisinin tarihi */
@@ -100,3 +100,56 @@ export const sendReport = ({ period, to }) =>
   request('POST', '/reports/send', { body: { period, to } });
 
 export const REPORT_RECIPIENT = { id: 'kalite-mudurlugu', label: 'Kalite Müdürlüğü' };
+
+// ── Yapay zekâ (Claude) ──────────────────────────────────────
+// Anahtar uygulamada DEĞİL: istekler bilgisayardaki yapay zekâ sunucusuna gider (server/, npm run ai).
+// EXPO_PUBLIC_AI_URL=http://<bilgisayar IP>:8787  — tanımlı değilse yapay zekâ özellikleri kapalı görünür.
+export const AI_URL = (process.env.EXPO_PUBLIC_AI_URL || '').replace(/\/+$/, '');
+export const AI_ENABLED = !!AI_URL;
+const AI_TOKEN = process.env.EXPO_PUBLIC_AI_TOKEN || '';
+
+async function aiRequest(method, path, body, timeoutMs = 90000) {
+  if (!AI_ENABLED) throw new Error('Yapay zekâ sunucusu tanımlı değil (EXPO_PUBLIC_AI_URL).');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  let res;
+  try {
+    res = await fetch(`${AI_URL}${path}`, {
+      method,
+      signal: ctrl.signal,
+      headers: {
+        Accept: 'application/json',
+        ...(body ? { 'Content-Type': 'application/json' } : {}),
+        ...(AI_TOKEN ? { 'x-ai-token': AI_TOKEN } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch (e) {
+    throw new Error(e?.name === 'AbortError' ? 'Yanıt çok uzun sürdü, tekrar deneyin.' : 'Yapay zekâ sunucusuna ulaşılamadı.');
+  } finally {
+    clearTimeout(timer);
+  }
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {}
+  if (!res.ok) throw new Error(data?.error || `Yapay zekâ sunucusu hatası (${res.status})`);
+  return data;
+}
+
+/** GET /ai/health → { ok, model, veri_tarihi } */
+export const aiHealth = () => aiRequest('GET', '/ai/health', null, 8000);
+
+/** POST /ai/chat { messages:[{role,content}], context } → { reply, tools_used } */
+export const aiChat = (messages, context) => aiRequest('POST', '/ai/chat', { messages, context });
+
+/** POST /ai/test-yorum { test } → { ozet, maddeler:[{ad,yorum}], oneri, not_taslagi } */
+export const aiTestYorum = (test) => aiRequest('POST', '/ai/test-yorum', { test });
+
+/** POST /ai/etiket { image_base64, media_type, crops } → { okunan, eslesen, arama } */
+export const aiEtiket = ({ image_base64, media_type, crops }) =>
+  aiRequest('POST', '/ai/etiket', { image_base64, media_type, crops }, 120000);
+
+/** POST /ai/alternatif { substance, crop, pest?, harvest_days? } → { zararlilar, adaylar } */
+export const aiAlternatif = ({ substance, crop, pest, harvest_days }) =>
+  aiRequest('POST', '/ai/alternatif', { substance, crop, pest, harvest_days });
