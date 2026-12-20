@@ -52,7 +52,7 @@ Yazım farkı, ticari ad, karışım ve ileri tarihli yasak gibi özel durumlar 
 **Gösterim amaçlıdır.** Resmî karar için Bakanlık veritabanının güncel hali geçerlidir. Kalıntı sınırları Türkiye sınırlarıdır;
 AB sınırları kontrol edilmedi. "Sınırda N sevkiyatta çıktı" ve 2026'daki 31/45 eşleştirmesi bizim hesabımızdır, resmî istatistik değildir.
 
-## Yapay zekâ (Claude)
+## Yapay zekâ 
 
 Uygulamada bir asistan ve üç yapay zekâ önerisi var:
 
@@ -63,9 +63,9 @@ Uygulamada bir asistan ve üç yapay zekâ önerisi var:
 | İlaçlar → kamera düğmesi | İlaç şişesinin etiketinden ticari adı ve etken maddeyi okur; ruhsatı tablodan kontrol eder. |
 | İlaçlar → satırı açınca **alternatif öner** | Ruhsatsız ya da hasada yetişmeyen ilaç için aynı zararlıya o üründe ruhsatlı seçenekleri listeler, her birine kısa gerekçe yazar. |
 
-**Yapay zekâ ruhsat kararı vermez.** Seçenekleri ve ruhsat durumunu karar motoru (`src/mock/katalog_kur.mjs`) belirler; Claude okur, açıklar ve yazar. Kararı mühendis verir.
+**Yapay zekâ ruhsat kararı vermez.** Seçenekleri ve ruhsat durumunu karar motoru (`src/mock/katalog_kur.mjs`) belirler; YZ okur, açıklar ve yazar. Kararı mühendis verir.
 
-Claude API anahtarı uygulamaya girmez; bilgisayarda çalışan küçük bir sunucuda durur (`server/`):
+YZ API anahtarı uygulamaya girmez; bilgisayarda çalışan küçük bir sunucuda durur (`server/`):
 
 ```bash
 npm run ai:kur                       # sunucunun bağımlılığı (@anthropic-ai/sdk)
