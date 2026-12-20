@@ -1,24 +1,48 @@
 {
   "expo": {
-    "name": "sonson",
-    "slug": "sonson",
+    "name": "Sera İlaç Kontrol",
+    "slug": "sera-ilac-kontrol",
+    "scheme": "serailac",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0E0F0D",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.seraIlacKontrol.app"
     },
     "android": {
+      "package": "com.seraIlacKontrol.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0E0F0D",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "Sera İlaç Kontrol",
+      "shortName": "İlaç Kontrol",
+      "lang": "tr",
+      "themeColor": "#0E0F0D",
+      "backgroundColor": "#0E0F0D"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#0E0F0D"
+        }
+      ]
+    ]
   }
 }

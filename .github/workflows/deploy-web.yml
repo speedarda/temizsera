@@ -1,0 +1,26 @@
+name: Web'i yayınla (EAS Hosting)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx expo export -p web
+      - name: EAS Hosting'e yükle
+        if: env.EXPO_TOKEN != ''
+        run: npx eas-cli@latest deploy --prod --non-interactive
+      - name: EXPO_TOKEN yok
+        if: env.EXPO_TOKEN == ''
+        run: echo "EXPO_TOKEN secret'ı tanımlı değil; derleme yapıldı, yayın atlandı."

@@ -23,11 +23,12 @@ npx expo install --fix      # fix incompatible package versions
 
 Run lint and typecheck before declaring any task done.
 
-## Navigation & Routing
+## Navigation & Data
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- This app does NOT use Expo Router. Navigation is a small state machine in `App.js` (tab + stack) with a custom floating tab bar (`src/components/TabBar.js`).
+- Screens live in `src/screens/`, shared UI in `src/components/`, design tokens in `src/theme.js` (fixed design language — do not change colors/fonts).
+- ALL data calls go through `src/api.js`. With no `EXPO_PUBLIC_API_URL`, requests go to the in-memory mock in `src/mock/server.js`. Screens must never import from `src/mock/` directly.
+- Cross-crop warnings are computed by the backend (`cross_warning`); the frontend only displays it.
 
 ## Building with EAS
 

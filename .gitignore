@@ -39,3 +39,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# env
+.env
+
+# Claude Code local settings
+.claude/settings.local.json
