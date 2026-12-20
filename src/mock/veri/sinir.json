@@ -1,0 +1,106 @@
+{
+ "source": "RASFF biber kayıtları (fruit-risk.com, CC-BY-4.0) + BKÜ ruhsat tablosu. Eşleştirme bizim hesabımızdır.",
+ "period": "2020 – 19.11.2026",
+ "total": 481,
+ "years": [
+  {
+   "year": 2020,
+   "count": 105,
+   "banned": 8,
+   "unregistered": 32
+  },
+  {
+   "year": 2021,
+   "count": 147,
+   "banned": 5,
+   "unregistered": 18
+  },
+  {
+   "year": 2022,
+   "count": 70,
+   "banned": 27,
+   "unregistered": 8
+  },
+  {
+   "year": 2023,
+   "count": 57,
+   "banned": 19,
+   "unregistered": 14
+  },
+  {
+   "year": 2024,
+   "count": 30,
+   "banned": 7,
+   "unregistered": 9
+  },
+  {
+   "year": 2025,
+   "count": 27,
+   "banned": 4,
+   "unregistered": 11
+  },
+  {
+   "year": 2026,
+   "count": 45,
+   "banned": 7,
+   "unregistered": 24
+  }
+ ],
+ "latest": {
+  "year": 2026,
+  "total": 45,
+  "wrong": 31,
+  "banned": 7,
+  "unregistered": 24
+ },
+ "top": [
+  {
+   "substance": "acetamiprid",
+   "count": 136,
+   "status": "IZINSIZ",
+   "other_crops": "sera kabağı (ve sera dışı birçok ürün)"
+  },
+  {
+   "substance": "chlorpyrifos-methyl",
+   "count": 106,
+   "status": "YASAK",
+   "other_crops": ""
+  },
+  {
+   "substance": "formetanate",
+   "count": 85,
+   "status": "IZINSIZ",
+   "other_crops": "sera hıyarı, kornişon, patlıcan, domates, karanfil"
+  },
+  {
+   "substance": "pyridaben",
+   "count": 70,
+   "status": "IZINLI",
+   "other_crops": ""
+  },
+  {
+   "substance": "fosthiazate",
+   "count": 33,
+   "status": "IZINLI",
+   "other_crops": ""
+  },
+  {
+   "substance": "flonicamid",
+   "count": 30,
+   "status": "IZINLI",
+   "other_crops": ""
+  },
+  {
+   "substance": "tebufenpyrad",
+   "count": 20,
+   "status": "IZINLI",
+   "other_crops": ""
+  },
+  {
+   "substance": "buprofezin",
+   "count": 20,
+   "status": "IZINSIZ",
+   "other_crops": "sera ürünlerinde kayıt yok"
+  }
+ ]
+}

@@ -215,7 +215,7 @@ function FindingRow({ f, crop }) {
         </View>
         <View style={{ alignItems: 'flex-end' }}>
           <Txt style={{ fontFamily: F.bold, fontSize: 20 }}>{fmtMg(f.mrl_mgkg)}</Txt>
-          <Txt style={[T.small, { color: C.muted }]}>yasal sınır</Txt>
+          <Txt style={[T.small, { color: C.muted }]}>{f.mrl_default ? 'varsayılan sınır' : 'yasal sınır (TR)'}</Txt>
         </View>
       </View>
 

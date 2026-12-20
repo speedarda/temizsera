@@ -1,0 +1,2174 @@
+{
+ "kaynak": "T.C. Tarım ve Orman Bakanlığı BKÜ Veri Tabanı, MRL oranları, https://bku.tarimorman.gov.tr/MRLOrani/Index",
+ "indirmeTarihi": "2026-12-20",
+ "urunler": {
+  "biber": {
+   "urunAdi": "Biber-0231020",
+   "sinirlar": [
+    {
+     "ad": "Pyriproxyfen (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Reynoutria Spp",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Sodium 5-nitroguaiacolate, sodium o-nitrophenolate ve sodium p-nitrophenolate (Sodium 5-nitroguaiacolate, sodium o-nitrophenolate ve sodium p-nitrophenolate toplamı, sodium 5-nitroguaiacolate cinsinden)",
+     "sinir": "0,03*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spinetoram (Spinetoram-J ve spinetoram-L toplamı) (F) (A)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spinosad (spinosad, spinosyn A ve spinosyn D toplamı) (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spiromesifen",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spirotetramat ve spirotetramat-enol toplamı; spirotetramat cinsinden (R)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Sulfoxaflor (İzomerleri toplamı)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tebuconazole (R)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tebufenpyrad (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Teflubenzuron (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Thiophanate-methyl (R)",
+     "sinir": "0,1*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Trifloxystrobin (F) (R)",
+     "sinir": "0,9",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Triflumizole: Triflumizole Ve Metabolite FM-6-1(N-(4-chloro-2-trifluoromethylphenyl)-n-propoxyacetamidine), Triflumizole cinsinden (R) (F)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "1-Naphthylacetamide ve 1-naphthylacetic acid (1-naphthylacetamide ve 1-naphthylacetic acid ve tuzları toplamı, 1-naphythlacetic acid cinsinden)",
+     "sinir": "0,06*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "8-hydroxyquinoline (8-hydroxyquinoline ve tuzları toplamı, 8-hydroxyquinoline cinsinden)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Abamectin (Avermectin B1a, avermectin B1b ve avermectin B1a'nın delta-8,9 izomeri toplamı, avermectin B1a cinsinden) (F) (R )",
+     "sinir": "0,03",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acequinocyl (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acrinathrin (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Allyl Isothiocyanate",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Ametoctradin (R) (F)",
+     "sinir": "1,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Azadirachtin",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Azoxystrobin",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Bacillus Thuringiensis Subsp. Kurstaki Strain ABTS-351",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bacillus Thuringiensis Aizawai Strain ABTS-1857",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bifenazate (bifenazate ve bifenazate-diazene toplamı bifenazate cinsinden) (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Kullanım Sonlandırma Tarihi: 31.12.2025"
+    },
+    {
+     "ad": "Boscalid (R) (F)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Chlorantraniliprole (F)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyantraniliprole",
+     "sinir": "1,5 ",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyflufenamid (cyflufenamid (Z- izomer) ve E-izomer toplamı cyflufenamid cinsinden) (A) (R )",
+     "sinir": "0,06",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cypermethrin (diğer bileşik izomer karışımları dahil cypermethrin (izomerleri toplamı)) (F)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyprodinil (F) (R)",
+     "sinir": "1,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Deltamethrin (cis-deltamethrin) (F)",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Difenoconazole",
+     "sinir": "0,9",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Difluoroacetic Acid (DFA)",
+     "sinir": "0,9",
+     "tarih": "2025-11-16",
+     "not": "Flupyradifurone Kullanımından Kaynaklanan"
+    },
+    {
+     "ad": "Dimethomorph (izomerleri toplamı)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Dimethyl Disulfide",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Emamectin B1a Ve Tuzları, Emamectin B1a Cinsinden (serbest form) (R) (F)",
+     "sinir": "0,02",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Etoxazole",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Etridiazole",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenhexamid (F)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenpyrazamine (F)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flonicamid (flonicamid, TFNA ve TFNG toplamı Flonicamid cinsinden) (R)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluazinam (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flubendiamide (F)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fludioxonil (R) (F)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluopyram (R)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flupyradifurone",
+     "sinir": "0,9",
+     "tarih": "2025-11-16",
+     "not": "Ayrıca, Difluoroacetic Acid (DFA) dikkate alınır."
+    },
+    {
+     "ad": "Flutriafol",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluxapyroxad (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fosthiazate",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Haloxyfop (Haloxyfop, esterleri, tuzları ve konjügeleri toplamı haloxyfop cinsinden ( Herhangi bir oranda R- ve S- isomerler toplamı)) (F) (R)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Hymexazol",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Imazalil (bileşen izomerlerin herhangi bir oranı) (R)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Iminoctadine tris(albesilate)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Indoxacarb (indoxacarb ve R enantiomeri toplamı) (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Isopyrazam",
+     "sinir": "0,09",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Kresoxim-methyl (R)",
+     "sinir": "0,8",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Lambda-cyhalothrin (gamma-cyhalothrin içeren) (R,S ve S,R izomerleri toplamı) (F)",
+     "sinir": "0,1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Lufenuron (Bileşik izomerlerin herhangi bir oranı) (F)",
+     "sinir": "0,8",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Malathion (malathion ve malaoxon toplamı; malathion cinsinden)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metaflumizone (E- ve Z- izomerleri toplamı)",
+     "sinir": "1,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metalaxyl Ve Metalaxyl-M (metalaxyl-M dahil diğer bileşik izomer karışımları ile birlikte metalaxyl (izomerler toplamı)) (R)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Methoxyfenozide (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Methylisothiocyanate (dazomet veya metam kullanımından kaynaklanan)",
+     "sinir": "0,1",
+     "tarih": "2025-11-16",
+     "not": "Dazomet Veya Metam Kullanımından Kaynaklanan"
+    },
+    {
+     "ad": "Metolachlor ve S-metolachlor (S-metolachlor dahil diğer bileşik izomer karışımları ile birlikte metolachlor (izomerler toplamı))",
+     "sinir": "0,05*",
+     "tarih": "2025-11-16",
+     "not": "06.01.2026 Tarihinden İtibaren MRL:0,01* Olarak Uygulanır."
+    },
+    {
+     "ad": "Metrafenone (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Milbemectin (milbemycin A4 ve milbemycin A3 toplamı, milbemectin cinsinden) (R)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Myclobutanil (bileşen izomerler toplamı) (R)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Penconazole (bileşik isomerleri toplamı) (F)",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Penthiopyrad (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Phosphane ve phosphide tuzları (phosphane ve phosphane üretici (ilgili phosphide tuzları) toplamı, phosphane cinsinden ve belirlenmiş)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Phosphonic Acid Ve Tuzları Phosphonic Acid Cinsinden (R)",
+     "sinir": "70",
+     "tarih": "2025-11-16",
+     "not": "Fosetyl-Al (fosetyl ve phosphonic asit ve tuzları toplamı; fosetyl cinsinden) veya Phosphorous Acid kullanımından kaynaklı"
+    },
+    {
+     "ad": "Pirimicarb (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Propamocarb (propamocarb ve tuzları, propamocarb cinsinden) (R)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyrethrins",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyridaben (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyridalyl",
+     "sinir": "0,9",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyrimethanil (R)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,5",
+     "tarih": "2025-01-07",
+     "not": ""
+    }
+   ]
+  },
+  "domates": {
+   "urunAdi": "Domates-0231010",
+   "sinirlar": [
+    {
+     "ad": "Pyriproxyfen (F)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Quizalofop (quizalofop, tuzları, esterleri (propaquizafop içeren) ve konjügeleri toplamı, quizalofop cinsinden (bileşen izomerlerin herhangi bir oranı))",
+     "sinir": "0,05",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Reynoutria Spp",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Rimsulfuron",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Sodium 5-nitroguaiacolate, sodium o-nitrophenolate ve sodium p-nitrophenolate (Sodium 5-nitroguaiacolate, sodium o-nitrophenolate ve sodium p-nitrophenolate toplamı, sodium 5-nitroguaiacolate cinsinden)",
+     "sinir": "0,03*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spinetoram (Spinetoram-J ve spinetoram-L toplamı) (F) (A)",
+     "sinir": "0,06",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spinosad (spinosad, spinosyn A ve spinosyn D toplamı) (F)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spiromesifen",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spirotetramat ve spirotetramat-enol toplamı; spirotetramat cinsinden (R)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Sulfoxaflor (İzomerleri toplamı)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tebuconazole (R)",
+     "sinir": "0,9",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tebufenpyrad (F)",
+     "sinir": "0,8",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tetraconazole (bileşik izomerlerin toplamı) (F)",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Thiophanate-methyl (R)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Trifloxystrobin (F) (R)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Triflumizole: Triflumizole Ve Metabolite FM-6-1(N-(4-chloro-2-trifluoromethylphenyl)-n-propoxyacetamidine), Triflumizole cinsinden (R) (F)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Valifenalate (R) (A)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Ziram (3)",
+     "sinir": "0,1*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Zoxamide",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "1-Naphthylacetamide ve 1-naphthylacetic acid (1-naphthylacetamide ve 1-naphthylacetic acid ve tuzları toplamı, 1-naphythlacetic acid cinsinden)",
+     "sinir": "0,06*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "8-hydroxyquinoline (8-hydroxyquinoline ve tuzları toplamı, 8-hydroxyquinoline cinsinden)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Abamectin (Avermectin B1a, avermectin B1b ve avermectin B1a'nın delta-8,9 izomeri toplamı, avermectin B1a cinsinden) (F) (R )",
+     "sinir": "0,015",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acequinocyl (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acibenzolar-S-methyl (acibezolar-s-methyl ve acibenzolar acid (serbest ve konjuge) toplamı;Acibenzolar-S-methyl cinsinden)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acrinathrin (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Allyl Isothiocyanate",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Ametoctradin (R) (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Azadirachtin",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Azoxystrobin",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Bacillus Thuringiensis Subsp. Kurstaki Strain ABTS-351",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bacillus Thuringiensis",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bacillus Thuringiensis Var. Kurstaki",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bacillus Thuringiensis Subsp. Kurstaki Strain PB-54",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bacillus Thuringiensis Subsp. Kurstaki Strain SA-11",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bacillus Thuringiensis Aizawai Strain ABTS-1857",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bacillus Thuringiensis Subsp. Kurstaki EG2348",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bacillus Thuringiensis Var. Kurstaki (serotype H3a 3b 3c)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bakır bileşikleri (Copper compounds)",
+     "sinir": "5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Benalaxyl (Benalaxyl-M dahil diğer bileşik izomer karışımları ile birlikte (izomerler toplamı))",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Bifenazate (bifenazate ve bifenazate-diazene toplamı bifenazate cinsinden) (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Kullanım Sonlandırma Tarihi: 31.12.2025"
+    },
+    {
+     "ad": "Boscalid (R) (F)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Bupirimate (A) (F) (R)",
+     "sinir": "0,8",
+     "tarih": "2025-11-16",
+     "not": "Ayrıca, Ethirimol (A) (F) (R ) dikkate alınır."
+    },
+    {
+     "ad": "Captan (Captan ve THPI toplamı, captan cinsinden (R))",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Chlorantraniliprole (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Chlormequat (chlormequat ve tuzları toplamı, chlormequat-chloride cinsinden)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Clethodim (parçalama ürünleri dahil sethoxydim ve clethodim toplamı;sethoxydim cinsinden)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyantraniliprole",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyazofamid",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cycloxydim (3-(3-thianyl)glutaric acid S-dioxide (BH 517-TGSO2) ve/veya 3-hydroxy-3-(3-thianyl) glutaric acid S-dioxide (BH 517-5-OH-TGSO2) veya bunların metil esterleri olarak tespit edilebilen parçalanma ve reaksiyon ürünleri dahil; toplamda cycloxydim cinsinden hesaplanan)",
+     "sinir": "1,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyflufenamid (cyflufenamid (Z- izomer) ve E-izomer toplamı cyflufenamid cinsinden) (A) (R )",
+     "sinir": "0,04",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyflumetofen (izomerler toplamı)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cymoxanil",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cypermethrin (diğer bileşik izomer karışımları dahil cypermethrin (izomerleri toplamı)) (F)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyprodinil (F) (R)",
+     "sinir": "1,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyromazine",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Deltamethrin (cis-deltamethrin) (F)",
+     "sinir": "0,1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Difenoconazole",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Difluoroacetic Acid (DFA)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": "Flupyradifurone Kullanımından Kaynaklanan"
+    },
+    {
+     "ad": "Dimethomorph (izomerleri toplamı)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Dimethyl Disulfide",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Dithiocarbamates (maneb, mancozeb, metiram, propineb, thiram ve ziram dahil dithiocarbamatlar; CS2 cinsinden) (1) (2)",
+     "sinir": "3 (me,z)",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Emamectin B1a Ve Tuzları, Emamectin B1a Cinsinden (serbest form) (R) (F)",
+     "sinir": "0,02",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Ethandinitril",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Ethephon",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Etofenprox (F)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Etoxazole",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Etridiazole",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Famoxadone (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenamiphos (fenamiphos ve fenamiphos sulphoxide ve fenamiphos sulphone toplamı; fenamiphos cinsinden)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenazaquin (F)",
+     "sinir": "0,05",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenhexamid (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenpyrazamine (F)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenpyroximate (A) (F) (R)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenvalerate (esfenvalerate içeren bileşik izomerlerin (RR, SS, RS & SR) her bir oranı) (R) (F)",
+     "sinir": "0,1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flonicamid (flonicamid, TFNA ve TFNG toplamı Flonicamid cinsinden) (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluazifop-P (fluazifop tüm bileşik izomerleri, esterleri ve konjugeleri toplamı, fluazifop cinsinden)",
+     "sinir": "0,06",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluazinam (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flubendiamide (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fludioxonil (R) (F)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluopyram (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flupyradifurone",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": "Ayrıca, Difluoroacetic Acid (DFA) dikkate alınır."
+    },
+    {
+     "ad": "Flutriafol",
+     "sinir": "0,8",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluxapyroxad (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluvalinate (izomerler toplamı) (F) tau-fluvalinate kullanımından kaynaklanan",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Folpet (Folpet ve phtalimide toplamı, folpet cinsinden) (R)",
+     "sinir": "5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Formetanate (formetanate ve tuzları toplamı formetanate cinsinden (hydrochloride))",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fosthiazate",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Haloxyfop (Haloxyfop, esterleri, tuzları ve konjügeleri toplamı haloxyfop cinsinden ( Herhangi bir oranda R- ve S- isomerler toplamı)) (F) (R)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Hexythiazox (bileşik izomerlerinin herhangi bir oranı) (F)",
+     "sinir": "0,1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Hymexazol",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Imazalil (bileşen izomerlerin herhangi bir oranı) (R)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Iminoctadine tris(albesilate)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Indolylbutyric Acid",
+     "sinir": "0,1*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Indoxacarb (indoxacarb ve R enantiomeri toplamı) (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Isopyrazam",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Kresoxim-methyl (R)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Lambda-cyhalothrin (gamma-cyhalothrin içeren) (R,S ve S,R izomerleri toplamı) (F)",
+     "sinir": "0,07",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Malathion (malathion ve malaoxon toplamı; malathion cinsinden)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Mandipropamid (bileşik izomerlerin herhangi bir oranı)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metaflumizone (E- ve Z- izomerleri toplamı)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metalaxyl Ve Metalaxyl-M (metalaxyl-M dahil diğer bileşik izomer karışımları ile birlikte metalaxyl (izomerler toplamı)) (R)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Methoxyfenozide (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Methylisothiocyanate (dazomet veya metam kullanımından kaynaklanan)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": "Dazomet Veya Metam Kullanımından Kaynaklanan"
+    },
+    {
+     "ad": "Metolachlor ve S-metolachlor (S-metolachlor dahil diğer bileşik izomer karışımları ile birlikte metolachlor (izomerler toplamı))",
+     "sinir": "0,05*",
+     "tarih": "2025-11-16",
+     "not": "06.01.2026 Tarihinden İtibaren MRL:0,01* Olarak Uygulanır."
+    },
+    {
+     "ad": "Metrafenone (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metribuzin",
+     "sinir": "0,1*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Milbemectin (milbemycin A4 ve milbemycin A3 toplamı, milbemectin cinsinden) (R)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Oxathiapiprolin",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Paclobutrazol (bileşen izomerleri toplamı)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Penconazole (bileşik isomerleri toplamı) (F)",
+     "sinir": "0,1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pendimethalin (F)",
+     "sinir": "0,05*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Penthiopyrad (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Phosphane ve phosphide tuzları (phosphane ve phosphane üretici (ilgili phosphide tuzları) toplamı, phosphane cinsinden ve belirlenmiş)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Phosphonic Acid Ve Tuzları Phosphonic Acid Cinsinden (R)",
+     "sinir": "70",
+     "tarih": "2025-11-16",
+     "not": "Fosetyl-Al (fosetyl ve phosphonic asit ve tuzları toplamı; fosetyl cinsinden) veya Phosphorous Acid kullanımından kaynaklı"
+    },
+    {
+     "ad": "Pirimicarb (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pirimiphos-methyl (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Prochloraz (prochloraz, BTS 44595 (M201-04) ve BTS 44596 (M201-03) toplamı, prochloraz cinsinden) (F)",
+     "sinir": "0,03*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Propamocarb (propamocarb ve tuzları, propamocarb cinsinden) (R)",
+     "sinir": "4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Proquinazid (F) (R )",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Prosulfocarb",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyrethrins",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyridaben (F)",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyridalyl",
+     "sinir": "1,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyrimethanil (R)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Ethirimol (A) (F) (R )",
+     "sinir": "0,01*",
+     "tarih": "2025-01-07",
+     "not": "Bu Aktif Madde EK-4'te Yer Almaktadır. Ancak Bupirimate Kullanımından Kaynaklı Metabolit Olması Nedeniyle Bupirimate Kullanılan Ürünler İçin Bu MRL'ler Eklenmiştir."
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,3",
+     "tarih": "2025-01-07",
+     "not": ""
+    },
+    {
+     "ad": "Cyfluthrin (diğer bileşik izomer karışımları dahil cyfluthrin (izomerleri toplamı) (F)",
+     "sinir": "0,2",
+     "tarih": "2025-01-07",
+     "not": "Beta Cyfluthrin Kullanımından Kaynaklı"
+    }
+   ]
+  },
+  "hiyar": {
+   "urunAdi": "Hıyar-0232010",
+   "sinirlar": [
+    {
+     "ad": "Pyriproxyfen (F)",
+     "sinir": "0,04",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Reynoutria Spp",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Sodium 5-nitroguaiacolate, sodium o-nitrophenolate ve sodium p-nitrophenolate (Sodium 5-nitroguaiacolate, sodium o-nitrophenolate ve sodium p-nitrophenolate toplamı, sodium 5-nitroguaiacolate cinsinden)",
+     "sinir": "0,03*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spinetoram (Spinetoram-J ve spinetoram-L toplamı) (F) (A)",
+     "sinir": "0,06",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spinosad (spinosad, spinosyn A ve spinosyn D toplamı) (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spiromesifen",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tebuconazole (R)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tebufenpyrad (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tetraconazole (bileşik izomerlerin toplamı) (F)",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Thiophanate-methyl (R)",
+     "sinir": "0,1*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Thiram (thiram cinsinden)",
+     "sinir": "0,05*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tolclofos-methyl (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Trifloxystrobin (F) (R)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Triflumizole: Triflumizole Ve Metabolite FM-6-1(N-(4-chloro-2-trifluoromethylphenyl)-n-propoxyacetamidine), Triflumizole cinsinden (R) (F)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Zoxamide",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "1-Naphthylacetamide ve 1-naphthylacetic acid (1-naphthylacetamide ve 1-naphthylacetic acid ve tuzları toplamı, 1-naphythlacetic acid cinsinden)",
+     "sinir": "0,06*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Abamectin (Avermectin B1a, avermectin B1b ve avermectin B1a'nın delta-8,9 izomeri toplamı, avermectin B1a cinsinden) (F) (R )",
+     "sinir": "0,02",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acequinocyl (F)",
+     "sinir": "0,08",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acetamiprid (R)",
+     "sinir": "0,05",
+     "tarih": "2025-11-16",
+     "not": "Bakanlığımızın 19.03.2025 Tarih Ve 18480997 Sayılı Olur'u İle Acetamiprid Aktif Maddesi Ve Karışımlarını İçeren Bitki Koruma Ürünleri İle İlgili Olarak Tavsiyesinin 31.03.2025 İtibari İle SERA Kullanımının Sonlandırılmasına Karar Verilmiştir."
+    },
+    {
+     "ad": "Acrinathrin (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Ametoctradin (R) (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Azadirachtin",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Azoxystrobin",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Bacillus Thuringiensis Subsp. Kurstaki Strain ABTS-351",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bakır bileşikleri (Copper compounds)",
+     "sinir": "5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Bifenazate (bifenazate ve bifenazate-diazene toplamı bifenazate cinsinden) (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Kullanım Sonlandırma Tarihi: 31.12.2025"
+    },
+    {
+     "ad": "Boscalid (R) (F)",
+     "sinir": "4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Chlorantraniliprole (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Clofentezine (R)",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyantraniliprole",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyazofamid",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyflufenamid (cyflufenamid (Z- izomer) ve E-izomer toplamı cyflufenamid cinsinden) (A) (R )",
+     "sinir": "0,05",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cymoxanil",
+     "sinir": "0,08",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cypermethrin (diğer bileşik izomer karışımları dahil cypermethrin (izomerleri toplamı)) (F)",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyprodinil (F) (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Deltamethrin (cis-deltamethrin) (F)",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Difenoconazole",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Dimethomorph (izomerleri toplamı)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Dimethyl Disulfide",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Dithiocarbamates (maneb, mancozeb, metiram, propineb, thiram ve ziram dahil dithiocarbamatlar; CS2 cinsinden) (1) (2)",
+     "sinir": "2 (me,t)",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Emamectin B1a Ve Tuzları, Emamectin B1a Cinsinden (serbest form) (R) (F)",
+     "sinir": "0,007",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Etoxazole",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Famoxadone (F)",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenhexamid (F)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenpyrazamine (F)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flonicamid (flonicamid, TFNA ve TFNG toplamı Flonicamid cinsinden) (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flubendiamide (F)",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fludioxonil (R) (F)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluopicolide",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluopyram (R)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluxapyroxad (F)",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Folpet (Folpet ve phtalimide toplamı, folpet cinsinden) (R)",
+     "sinir": "0,03*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Formetanate (formetanate ve tuzları toplamı formetanate cinsinden (hydrochloride))",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fosthiazate",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Hymexazol",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Imazalil (bileşen izomerlerin herhangi bir oranı) (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Iminoctadine tris(albesilate)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Indolylbutyric Acid",
+     "sinir": "0,1*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Indoxacarb (indoxacarb ve R enantiomeri toplamı) (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Isopyrazam",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Kresoxim-methyl (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Lufenuron (Bileşik izomerlerin herhangi bir oranı) (F)",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metaflumizone (E- ve Z- izomerleri toplamı)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metalaxyl Ve Metalaxyl-M (metalaxyl-M dahil diğer bileşik izomer karışımları ile birlikte metalaxyl (izomerler toplamı)) (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Methoxyfenozide (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Methylisothiocyanate (dazomet veya metam kullanımından kaynaklanan)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": "Dazomet Veya Metam Kullanımından Kaynaklanan"
+    },
+    {
+     "ad": "Metrafenone (F)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Milbemectin (milbemycin A4 ve milbemycin A3 toplamı, milbemectin cinsinden) (R)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Oxathiapiprolin",
+     "sinir": "0,2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Penconazole (bileşik isomerleri toplamı) (F)",
+     "sinir": "0,06",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Penthiopyrad (F)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Phosphonic Acid Ve Tuzları Phosphonic Acid Cinsinden (R)",
+     "sinir": "80",
+     "tarih": "2025-11-16",
+     "not": "Fosetyl-Al (fosetyl ve phosphonic asit ve tuzları toplamı; fosetyl cinsinden) veya Phosphorous Acid kullanımından kaynaklı"
+    },
+    {
+     "ad": "Pirimicarb (R)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pirimiphos-methyl (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Prochloraz (prochloraz, BTS 44595 (M201-04) ve BTS 44596 (M201-03) toplamı, prochloraz cinsinden) (F)",
+     "sinir": "0,03*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Propamocarb (propamocarb ve tuzları, propamocarb cinsinden) (R)",
+     "sinir": "5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyrethrins",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyridaben (F)",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyrimethanil (R)",
+     "sinir": "0,8",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Sulfoxaflor (İzomerleri toplamı)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,5",
+     "tarih": "2025-01-07",
+     "not": ""
+    }
+   ]
+  },
+  "patlican": {
+   "urunAdi": "Patlıcan-0231030, Patlıcan (sera)-0231030",
+   "sinirlar": [
+    {
+     "ad": "Pyriproxyfen (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Reynoutria Spp",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Sodium 5-nitroguaiacolate, sodium o-nitrophenolate ve sodium p-nitrophenolate (Sodium 5-nitroguaiacolate, sodium o-nitrophenolate ve sodium p-nitrophenolate toplamı, sodium 5-nitroguaiacolate cinsinden)",
+     "sinir": "0,03*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spinetoram (Spinetoram-J ve spinetoram-L toplamı) (F) (A)",
+     "sinir": "0,05",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spinosad (spinosad, spinosyn A ve spinosyn D toplamı) (F)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spiromesifen",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Spirotetramat ve spirotetramat-enol toplamı; spirotetramat cinsinden (R)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Sulfoxaflor (İzomerleri toplamı)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tebuconazole (R)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Tebufenpyrad (F)",
+     "sinir": "0,8",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Thiophanate-methyl (R)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Triflumizole: Triflumizole Ve Metabolite FM-6-1(N-(4-chloro-2-trifluoromethylphenyl)-n-propoxyacetamidine), Triflumizole cinsinden (R) (F)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "1-Naphthylacetamide ve 1-naphthylacetic acid (1-naphthylacetamide ve 1-naphthylacetic acid ve tuzları toplamı, 1-naphythlacetic acid cinsinden)",
+     "sinir": "0,06*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Abamectin (Avermectin B1a, avermectin B1b ve avermectin B1a'nın delta-8,9 izomeri toplamı, avermectin B1a cinsinden) (F) (R )",
+     "sinir": "0,09",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acequinocyl (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Acrinathrin (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Ametoctradin (R) (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Azadirachtin",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Azoxystrobin",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Bacillus Thuringiensis Subsp. Kurstaki Strain ABTS-351",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Hasatta Maksimum Mikroorganizma 1x10^5 CFU/g"
+    },
+    {
+     "ad": "Bakır bileşikleri (Copper compounds)",
+     "sinir": "5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Bifenazate (bifenazate ve bifenazate-diazene toplamı bifenazate cinsinden) (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": "Kullanım Sonlandırma Tarihi: 31.12.2025"
+    },
+    {
+     "ad": "Boscalid (R) (F)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Chlorantraniliprole (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Clofentezine (R)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyantraniliprole",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyflufenamid (cyflufenamid (Z- izomer) ve E-izomer toplamı cyflufenamid cinsinden) (A) (R )",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyflumetofen (izomerler toplamı)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cypermethrin (diğer bileşik izomer karışımları dahil cypermethrin (izomerleri toplamı)) (F)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Cyprodinil (F) (R)",
+     "sinir": "1,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Deltamethrin (cis-deltamethrin) (F)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Difenoconazole",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Difluoroacetic Acid (DFA)",
+     "sinir": "0,9",
+     "tarih": "2025-11-16",
+     "not": "Flupyradifurone Kullanımından Kaynaklanan"
+    },
+    {
+     "ad": "Dimethyl Disulfide",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Emamectin B1a Ve Tuzları, Emamectin B1a Cinsinden (serbest form) (R) (F)",
+     "sinir": "0,02",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Etofenprox (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Etoxazole",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenazaquin (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenhexamid (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fenpyrazamine (F)",
+     "sinir": "3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flonicamid (flonicamid, TFNA ve TFNG toplamı Flonicamid cinsinden) (R)",
+     "sinir": "0,5",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fludioxonil (R) (F)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Fluopyram (R)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Flupyradifurone",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": "Ayrıca, Difluoroacetic Acid (DFA) dikkate alınır."
+    },
+    {
+     "ad": "Fluxapyroxad (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Formetanate (formetanate ve tuzları toplamı formetanate cinsinden (hydrochloride))",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Hexythiazox (bileşik izomerlerinin herhangi bir oranı) (F)",
+     "sinir": "0,1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Hymexazol",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Imazalil (bileşen izomerlerin herhangi bir oranı) (R)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Indoxacarb (indoxacarb ve R enantiomeri toplamı) (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Kresoxim-methyl (R)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Lambda-cyhalothrin (gamma-cyhalothrin içeren) (R,S ve S,R izomerleri toplamı) (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metaflumizone (E- ve Z- izomerleri toplamı)",
+     "sinir": "0,7",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Metalaxyl Ve Metalaxyl-M (metalaxyl-M dahil diğer bileşik izomer karışımları ile birlikte metalaxyl (izomerler toplamı)) (R)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Methylisothiocyanate (dazomet veya metam kullanımından kaynaklanan)",
+     "sinir": "0,4",
+     "tarih": "2025-11-16",
+     "not": "Dazomet Veya Metam Kullanımından Kaynaklanan"
+    },
+    {
+     "ad": "Metrafenone (F)",
+     "sinir": "0,6",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Milbemectin (milbemycin A4 ve milbemycin A3 toplamı, milbemectin cinsinden) (R)",
+     "sinir": "0,02*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Penconazole (bileşik isomerleri toplamı) (F)",
+     "sinir": "0,1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Penthiopyrad (F)",
+     "sinir": "2",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pirimiphos-methyl (F)",
+     "sinir": "0,01*",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Propamocarb (propamocarb ve tuzları, propamocarb cinsinden) (R)",
+     "sinir": "4",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,3",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyrethrins",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyridaben (F)",
+     "sinir": "0,15",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyrimethanil (R)",
+     "sinir": "1",
+     "tarih": "2025-11-16",
+     "not": ""
+    },
+    {
+     "ad": "Pyraclostrobin (F)",
+     "sinir": "0,3",
+     "tarih": "2025-01-07",
+     "not": ""
+    }
+   ]
+  }
+ }
+}

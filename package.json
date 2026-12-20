@@ -29,7 +29,10 @@
     "deploy:preview": "expo export -p web && npx eas-cli@latest deploy",
     "update": "npx eas-cli@latest update --auto",
     "build:apk": "npx eas-cli@latest build -p android --profile preview",
-    "doctor": "expo-doctor"
+    "doctor": "expo-doctor",
+    "test": "node src/mock/motor/karar_motoru.test.mjs",
+    "veri:indir": "node scripts/bku/fetch_tavsiye.mjs && node scripts/bku/fetch_mrl.mjs",
+    "veri:kur": "node scripts/bku/build_table.mjs"
   },
   "private": true
 }

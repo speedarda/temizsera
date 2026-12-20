@@ -62,12 +62,22 @@ export const createFarmer = (farmer) => request('POST', '/farmers', { body: farm
 
 // ── İlaçlar ──────────────────────────────────────────────────
 /**
- * GET /pesticides?farmer_id=
- * → (Pesticide & { results: CropCheck.results, cross_warning: bool })[]
- * Çapraz uyarı backend'de hesaplanır; frontend cross_warning alanını gösterir.
+ * GET /pesticides?farmer_id=&pest=&search=&harvest_days=&status=all|ok|warn|banned
+ * → (Pesticide & { results: CropCheck.results, cross_warning: bool, ...ek alanlar })[]
+ * results[]: { crop, status: ok|not_registered|banned, phi_days?, phi_fits?, missing_days? }
+ * Çapraz uyarı ve hasada kalan gün kontrolü backend'de hesaplanır; frontend yalnızca gösterir.
  */
-export const getPesticides = ({ farmer_id } = {}) =>
-  request('GET', '/pesticides', { query: { farmer_id } });
+export const getPesticides = ({ farmer_id, pest, search, harvest_days, status } = {}) =>
+  request('GET', '/pesticides', { query: { farmer_id, pest, search, harvest_days, status } });
+
+/** GET /pests → [{ key, label }] ana zararlı grupları */
+export const getPests = () => request('GET', '/pests');
+
+/** GET /border-stats → RASFF sınırdan dönen biber partileri (yıllık, en çok çıkan maddeler) */
+export const getBorderStats = () => request('GET', '/border-stats');
+
+/** GET /data-info → { date, crops, counts } ruhsat verisinin tarihi */
+export const getDataInfo = () => request('GET', '/data-info');
 
 // ── Testler ──────────────────────────────────────────────────
 /** GET /tests?status=pending|decided&farmer_id= → LabTest[] */

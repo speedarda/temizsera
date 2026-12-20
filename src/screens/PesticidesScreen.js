@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet } from 'react-native';
-import { Check, X, Ban, TriangleAlert, ChevronDown, ChevronUp } from 'lucide-react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, StyleSheet, TextInput, Pressable } from 'react-native';
+import { Check, X, Ban, TriangleAlert, ChevronDown, ChevronUp, Hourglass } from 'lucide-react-native';
 import * as api from '../api';
 import useAsync from '../useAsync';
 import { C, F, T, R } from '../theme';
 import { cropLabel, cropAreas, fmtNum, locative, joinTr } from '../format';
-import { Screen, Header, Card, Pill, PillRow, Txt, Badge, Loading, ErrorBox, Empty } from '../components/ui';
+import { Screen, Header, Card, Pill, PillRow, Txt, Badge, Loading, ErrorBox, Empty, SearchBox, Button } from '../components/ui';
 
 const FILTERS = [
   ['all', 'Tümü'],
@@ -13,41 +13,52 @@ const FILTERS = [
   ['warn', 'Uyarılı'],
   ['banned', 'Yasaklı'],
 ];
+const QUICK_DAYS = [5, 12, 20];
+const PAGE = 30;
+const trDate = (iso) => (iso ? iso.split('-').reverse().join('.') : '');
 
-const kind = (p) => {
-  if (p.banned) return 'banned';
-  if ((p.results || []).every((r) => r.status === 'ok')) return 'ok';
-  return 'warn';
-};
-
-export default function PesticidesScreen({ nav, params }) {
+export default function PesticidesScreen({ nav }) {
   const farmers = useAsync(() => api.getFarmers(), [nav.refreshKey]);
+  const pests = useAsync(() => api.getPests(), []);
+  const info = useAsync(() => api.getDataInfo(), []);
   const farmerId = nav.selectedFarmerId || farmers.data?.[0]?.id;
   const farmer = (farmers.data || []).find((f) => f.id === farmerId);
+
   const [filter, setFilter] = useState('all');
+  const [pest, setPest] = useState(null);
+  const [search, setSearch] = useState('');
+  const [q, setQ] = useState('');
+  const [days, setDays] = useState('');
   const [selected, setSelected] = useState(null);
+  const [limit, setLimit] = useState(PAGE);
   const scrollRef = useRef(null);
 
+  useEffect(() => {
+    const t = setTimeout(() => setQ(search.trim()), 250);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  const harvest = days === '' ? undefined : Number(days);
   const list = useAsync(
-    () => (farmerId ? api.getPesticides({ farmer_id: farmerId }) : Promise.resolve(null)),
-    [farmerId]
+    () =>
+      farmerId
+        ? api.getPesticides({ farmer_id: farmerId, pest: pest || undefined, search: q || undefined, harvest_days: harvest, status: filter })
+        : Promise.resolve(null),
+    [farmerId, pest, q, harvest, filter]
   );
 
   useEffect(() => setSelected(null), [farmerId]);
+  useEffect(() => setLimit(PAGE), [farmerId, pest, q, filter]);
 
-  const shown = useMemo(
-    () => (list.data || []).filter((p) => filter === 'all' || kind(p) === filter),
-    [list.data, filter]
-  );
-  const sel = (list.data || []).find((p) => p.id === selected);
+  const all = list.data || [];
+  const shown = all.slice(0, limit);
+  const sel = all.find((p) => p.id === selected);
 
   const choose = (p) => {
     const next = selected === p.id ? null : p.id;
     setSelected(next);
     if (next && p.cross_warning) scrollRef.current?.scrollTo?.({ y: 0, animated: true });
   };
-
-  const pickFarmer = (id) => nav.setSelectedFarmerId(id);
 
   return (
     <Screen scrollRef={scrollRef}>
@@ -78,16 +89,37 @@ export default function PesticidesScreen({ nav, params }) {
       {farmers.data && farmers.data.length > 1 ? (
         <PillRow>
           {farmers.data.map((f) => (
-            <Pill
-              key={f.id}
-              small
-              label={f.name.replace(/^Çiftçi\s+/, '')}
-              selected={f.id === farmerId}
-              onPress={() => pickFarmer(f.id)}
-            />
+            <Pill key={f.id} small label={f.name.replace(/^Çiftçi\s+/, '')} selected={f.id === farmerId} onPress={() => nav.setSelectedFarmerId(f.id)} />
           ))}
         </PillRow>
       ) : null}
+
+      <SearchBox value={search} onChangeText={setSearch} placeholder="Etken madde ya da ticari ad" />
+
+      {pests.data ? (
+        <PillRow>
+          <Pill small label="Tüm zararlılar" selected={!pest} onPress={() => setPest(null)} />
+          {pests.data.map((p) => (
+            <Pill key={p.key} small label={p.label} selected={pest === p.key} onPress={() => setPest(pest === p.key ? null : p.key)} />
+          ))}
+        </PillRow>
+      ) : null}
+
+      <Card style={st.days}>
+        <Txt style={[T.label, { color: C.muted, flex: 1 }]}>Hasada kaç gün var?</Txt>
+        <TextInput
+          value={days}
+          onChangeText={(v) => setDays(v.replace(/[^0-9]/g, '').slice(0, 3))}
+          placeholder="—"
+          placeholderTextColor={C.muted}
+          keyboardType="number-pad"
+          accessibilityLabel="Hasada kalan gün"
+          style={st.daysInput}
+        />
+        {QUICK_DAYS.map((d) => (
+          <Pill key={d} small label={String(d)} selected={days === String(d)} onPress={() => setDays(days === String(d) ? '' : String(d))} style={{ paddingHorizontal: 12 }} />
+        ))}
+      </Card>
 
       <PillRow>
         {FILTERS.map(([k, l]) => (
@@ -99,18 +131,25 @@ export default function PesticidesScreen({ nav, params }) {
         <ErrorBox error={list.error} onRetry={list.reload} />
       ) : list.loading && !list.data ? (
         <Loading />
-      ) : shown.length === 0 ? (
-        <Empty title="Bu filtrede ilaç yok" />
+      ) : all.length === 0 ? (
+        <Empty title="Pestisit bulunamadı" text={q ? 'Adı kontrol edin; ticari ad yalnızca ruhsatlı ürünlerde tanınır.' : 'Filtreyi değiştirin.'} />
       ) : (
         <View style={{ gap: 10, opacity: list.loading ? 0.6 : 1 }}>
+          <Txt style={[T.small, { color: C.muted }]}>
+            {all.length} pestisit{harvest !== undefined ? ` · hasada ${harvest} gün` : ''}
+          </Txt>
           {shown.map((p) => (
             <PesticideRow key={p.id} p={p} open={selected === p.id} onPress={() => choose(p)} />
           ))}
+          {all.length > limit ? (
+            <Button variant="secondary" label={`Daha fazla göster (${all.length - limit})`} onPress={() => setLimit((l) => l + PAGE)} />
+          ) : null}
         </View>
       )}
 
-      <Txt style={[T.small, { color: C.muted, textAlign: 'center' }]}>
-        Demo verisi · ruhsat bilgileri örnektir
+      <Txt style={[T.small, { color: C.muted, textAlign: 'center', lineHeight: 18 }]}>
+        Gösterim amaçlıdır. Resmî karar için Bakanlık veritabanının güncel hali geçerlidir.
+        {info.data?.date ? ` Veri tarihi: ${trDate(info.data.date)}.` : ''} Kaynak: BKÜ Veri Tabanı.
       </Txt>
     </Screen>
   );
@@ -132,19 +171,38 @@ function CrossWarning({ p }) {
   );
 }
 
+function ResultBadge({ r }) {
+  const name = cropLabel(r.crop);
+  if (r.status === 'not_registered') {
+    return <Badge label={name} color={C.dur} icon={(c) => <X color={c} size={14} strokeWidth={3} />} />;
+  }
+  if (r.phi_fits === false) {
+    return <Badge label={`${name} · ${r.missing_days} gün eksik`} color={C.bekle} icon={(c) => <Hourglass color={c} size={13} strokeWidth={2.6} />} />;
+  }
+  const phi = r.phi_days === null || r.phi_days === undefined ? 'süre yazmıyor' : `hasada ${r.phi_days} gün`;
+  return <Badge label={`${name} · ${phi}`} color={C.uygula} icon={(c) => <Check color={c} size={14} strokeWidth={3} />} />;
+}
+
 function PesticideRow({ p, open, onPress }) {
+  const [allRegs, setAllRegs] = useState(false);
+  const ended = Object.entries(p.ended_on || {});
+  const mrl = Object.entries(p.mrl_mgkg || {});
+  const regs = allRegs ? p.registrations : p.registrations.slice(0, 5);
   return (
     <Card
       onPress={onPress}
       accessibilityLabel={p.active_substance}
-      style={[{ gap: 12 }, open && { borderWidth: 1.5, borderColor: C.accent, padding: 16.5 }]}
+      style={[{ gap: 10 }, open && { borderWidth: 1.5, borderColor: C.accent, padding: 16.5 }]}
     >
       <View style={st.head}>
         <View style={{ flex: 1 }}>
           <Txt style={{ fontFamily: F.bold, fontSize: 17 }}>{p.active_substance}</Txt>
-          <Txt style={[T.label, { color: C.muted }]} numberOfLines={1}>
-            {p.trade_names.join(', ')}
-          </Txt>
+          {p.trade_names.length ? (
+            <Txt style={[T.label, { color: C.muted }]} numberOfLines={1}>
+              {p.trade_names.slice(0, 3).join(', ')}
+              {p.product_count > 3 ? ` +${p.product_count - 3}` : ''}
+            </Txt>
+          ) : null}
         </View>
         {p.cross_warning ? <TriangleAlert color={C.dur} size={20} /> : null}
         {open ? <ChevronUp color={C.muted} size={20} /> : <ChevronDown color={C.muted} size={20} />}
@@ -154,46 +212,65 @@ function PesticideRow({ p, open, onPress }) {
         {p.banned ? (
           <Badge label="Yasaklı" color={C.dur} icon={(c) => <Ban color={c} size={14} strokeWidth={2.5} />} />
         ) : (
-          (p.results || []).map((r) =>
-            r.status === 'ok' ? (
-              <Badge
-                key={r.crop}
-                label={`${cropLabel(r.crop)} · hasada ${r.phi_days} gün`}
-                color={C.uygula}
-                icon={(c) => <Check color={c} size={14} strokeWidth={3} />}
-              />
-            ) : (
-              <Badge
-                key={r.crop}
-                label={cropLabel(r.crop)}
-                color={C.dur}
-                icon={(c) => <X color={c} size={14} strokeWidth={3} />}
-              />
-            )
-          )
+          p.results.map((r) => <ResultBadge key={r.crop} r={r} />)
         )}
       </View>
+
+      {p.border_rejections || p.product_count || ended.length ? (
+        <View style={st.meta}>
+          {p.border_rejections ? (
+            <Txt style={[T.small, { color: C.dur }]}>Sınırda {p.border_rejections} biber partisinde çıktı</Txt>
+          ) : null}
+          {p.product_count ? <Txt style={[T.small, { color: C.muted }]}>{p.product_count} ruhsatlı ürün</Txt> : null}
+          {ended.map(([crop, d]) => (
+            <Txt key={crop} style={[T.small, { color: C.bekle }]}>
+              {cropLabel(locative(crop))} izni {trDate(d)} tarihinde bitti
+            </Txt>
+          ))}
+        </View>
+      ) : null}
 
       {open ? (
         <View style={st.detail}>
           {p.banned ? (
             <Txt style={{ color: C.text, fontFamily: F.medium }}>
-              {p.banned_since ? `${new Date(p.banned_since).getFullYear()} yılından beri yasaklı. ` : 'Yasaklı. '}
+              {p.banned_since ? `Kullanımı ${trDate(p.banned_since)} tarihinde bitti. ` : 'Yasaklı. '}
               Hiçbir üründe kullanılamaz.
             </Txt>
-          ) : p.registrations.length === 0 ? (
-            <Txt style={{ color: C.muted }}>Ruhsat kaydı yok.</Txt>
+          ) : regs.length === 0 ? (
+            <Txt style={{ color: C.muted }}>Bu çiftçinin ürünlerinde ruhsat kaydı yok.</Txt>
           ) : (
-            p.registrations.map((r) => (
-              <View key={r.crop + r.pest} style={st.reg}>
-                <Txt style={{ fontFamily: F.bold, width: 72 }}>{cropLabel(r.crop)}</Txt>
-                <Txt style={[T.label, { flex: 1, color: C.muted }]}>
-                  {r.pest} · {r.dose}
+            regs.map((r, i) => (
+              <View key={`${r.crop}-${r.pest}-${i}`} style={st.reg}>
+                <Txt style={{ fontFamily: F.bold, width: 66 }}>{cropLabel(r.crop)}</Txt>
+                <Txt style={[T.small, { flex: 1, color: C.muted }]} numberOfLines={2}>
+                  {r.pest}
+                  {r.dose ? ` · ${r.dose}` : ''}
                 </Txt>
-                <Txt style={{ fontFamily: F.bold }}>{r.phi_days} gün</Txt>
+                <Txt style={{ fontFamily: F.bold }}>{r.phi_days === null ? '—' : `${r.phi_days} gün`}</Txt>
               </View>
             ))
           )}
+          {!p.banned && p.registrations.length > 5 ? (
+            <Pressable onPress={() => setAllRegs((v) => !v)} accessibilityRole="button" style={st.more}>
+              <Txt style={[T.label, { color: C.accent }]}>
+                {allRegs ? 'Daha az göster' : `Hepsini göster (${p.registrations.length})`}
+              </Txt>
+            </Pressable>
+          ) : null}
+          {mrl.length ? (
+            <Txt style={[T.small, { color: C.muted }]}>
+              Kalıntı sınırı (TR): {mrl.map(([c, v]) => `${cropLabel(c)} ${v}`).join(' · ')} mg/kg
+            </Txt>
+          ) : null}
+          {p.other_crops_note && p.results.some((r) => r.crop === 'biber' && r.status === 'not_registered') ? (
+            <Txt style={[T.small, { color: C.muted }]}>Başka sera ürününde ruhsatlı: {p.other_crops_note}. Aynı alet kullanılıyor mu, sorun.</Txt>
+          ) : null}
+          {p.results.flatMap((r) => r.warnings || []).slice(0, 2).map((w) => (
+            <Txt key={w} style={[T.small, { color: C.bekle }]}>
+              {w}
+            </Txt>
+          ))}
         </View>
       ) : null}
     </Card>
@@ -204,6 +281,20 @@ const st = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   warn: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
+  meta: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, rowGap: 2 },
+  days: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 10, paddingRight: 10 },
+  daysInput: {
+    width: 56,
+    minHeight: 48,
+    borderRadius: R.pill,
+    backgroundColor: C.row,
+    color: C.text,
+    fontFamily: F.bold,
+    fontSize: 17,
+    textAlign: 'center',
+    outlineStyle: 'none',
+  },
   detail: { backgroundColor: C.row, borderRadius: R.inner, padding: 12, gap: 10 },
   reg: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 28 },
+  more: { minHeight: 40, justifyContent: 'center' },
 });

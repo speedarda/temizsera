@@ -1,12 +1,18 @@
 // Bellek içi sahte backend. src/api.js, EXPO_PUBLIC_API_URL tanımlı değilken
 // istekleri buraya yönlendirir. Gerçek backend ile aynı uçları ve alan adlarını taklit eder.
 import * as seed from './data';
+import { listPesticides, findingMeta, PESTS, veriBilgisi, CROPS as DATA_CROPS } from './katalog';
+import SINIR from './veri/sinir.json';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
+// Demo test bulgularının yasal sınırı ve durumu gerçek tablodan türetilir (değerler örnektir)
+const withRealLimits = (t) => ({
+  ...t,
+  findings: t.findings.map((f) => ({ ...f, ...findingMeta(f.substance, t.crop, f.value_mgkg) })),
+});
 const db = {
   farmers: clone(seed.farmers),
-  pesticides: clone(seed.pesticides),
-  tests: clone(seed.tests),
+  tests: clone(seed.tests).map(withRealLimits),
 };
 let seq = 100;
 const nextId = (p) => `${p}${++seq}`;
@@ -17,29 +23,6 @@ const pendingCount = (farmerId) =>
   db.tests.filter((t) => t.farmer_id === farmerId && !t.decision).length;
 
 const withMeta = (f) => ({ ...clone(f), pending_tests: pendingCount(f.id) });
-
-/**
- * CropCheck üretir. Gerçekte bu hesap backend'dedir; frontend sadece
- * cross_warning alanını gösterir. Burada ruhsat tablosundan hesaplanır.
- */
-export function buildCropCheck(pesticide, farmer) {
-  const crops = farmerCrops(farmer);
-  const results = crops.map((crop) => {
-    if (pesticide.banned) return { crop, status: 'banned' };
-    const reg = pesticide.registrations.find((r) => r.crop === crop);
-    return reg
-      ? { crop, status: 'ok', phi_days: reg.phi_days }
-      : { crop, status: 'not_registered' };
-  });
-  const hasOk = results.some((r) => r.status === 'ok');
-  const hasNot = results.some((r) => r.status === 'not_registered');
-  return {
-    pesticide_id: pesticide.id,
-    farmer_id: farmer.id,
-    results,
-    cross_warning: !pesticide.banned && hasOk && hasNot,
-  };
-}
 
 function periodStart(period) {
   const now = Date.now();
@@ -128,16 +111,30 @@ export async function mockRequest(method, path, query = {}, body) {
     }
   }
 
-  // /pesticides?farmer_id=
+  // /pesticides?farmer_id=&pest=&search=&harvest_days=&status=
+  // Her ilaç: Pesticide alanları + çiftçinin her ürünü için results[] + cross_warning.
+  // Çapraz uyarı ve gün kontrolü burada (backend) hesaplanır.
   if (seg[0] === 'pesticides' && method === 'GET') {
     const farmer = db.farmers.find((x) => x.id === query.farmer_id);
-    // Her ilaç: Pesticide alanları + (çiftçi verildiyse) CropCheck'in results ve cross_warning alanları
-    return db.pesticides.map((p) => {
-      if (!farmer) return clone(p);
-      const { results, cross_warning } = buildCropCheck(p, farmer);
-      return { ...clone(p), farmer_id: farmer.id, results, cross_warning };
+    const hd = query.harvest_days === undefined || query.harvest_days === '' ? NaN : Number(query.harvest_days);
+    const list = listPesticides({
+      crops: farmer ? farmerCrops(farmer).filter((c) => DATA_CROPS.includes(c)) : null,
+      pest: query.pest || null,
+      search: query.search || '',
+      harvestDays: hd,
+      status: query.status || 'all',
     });
+    return farmer ? list.map((p) => ({ ...p, farmer_id: farmer.id })) : list;
   }
+
+  // /pests → ana zararlı grupları (filtre hapları)
+  if (seg[0] === 'pests' && method === 'GET') return PESTS.map(({ key, label }) => ({ key, label }));
+
+  // /border-stats → RASFF sınırdan dönen biber partileri
+  if (seg[0] === 'border-stats' && method === 'GET') return clone(SINIR);
+
+  // /data-info → veri tarihi ve kayıt sayıları
+  if (seg[0] === 'data-info' && method === 'GET') return veriBilgisi();
 
   // /tests
   if (seg[0] === 'tests') {
